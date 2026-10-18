@@ -27,3 +27,5 @@ Este proyecto va a contar con las siguientes funcionalidades:
 - CRUD de curso: (nombre, descripción, lista de alumnos, profesor) (rol: Profesor+)
 - CRUD de tareas de curso (rol: Profesor+)
 - Entrega de tareas (rol: Alumno+)
+
+![Plataforma-de-estudio](./assets/Plataforma-de-estudio_2026-10-18T22_22_59.170Z.png)

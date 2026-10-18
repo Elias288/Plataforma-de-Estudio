@@ -89,20 +89,44 @@ async function main() {
     },
   });
 
-  const tarea1 = await prisma.task.upsert({
-    where: { title: 'Tarea 1' },
+  const alumnoCurso1 = await prisma.courseStudent.upsert({
+    where: {
+      courseId_studentId: {
+        courseId: curso.id,
+        studentId: alumno.id,
+      },
+    },
     update: {},
     create: {
+      courseId: curso.id,
+      studentId: alumno.id,
+    },
+  });
+
+  const alumnoCurso2 = await prisma.courseStudent.upsert({
+    where: {
+      courseId_studentId: {
+        courseId: curso.id,
+        studentId: alumno2.id,
+      },
+    },
+    update: {},
+    create: {
+      courseId: curso.id,
+      studentId: alumno2.id,
+    },
+  });
+
+  const tarea1 = await prisma.task.create({
+    data: {
       title: 'Tarea 1',
       description: 'Descripción de la tarea 1',
       courseId: curso.id,
     },
   });
 
-  await prisma.task.upsert({
-    where: { title: 'Tarea 2' },
-    update: {},
-    create: {
+  await prisma.task.create({
+    data: {
       title: 'Tarea 2',
       description: 'Descripción de la tarea 2',
       courseId: curso.id,
@@ -115,14 +139,14 @@ async function main() {
     where: {
       taskId_studentId: {
         taskId: tarea1.id,
-        studentId: alumno.id,
+        studentId: alumnoCurso1.id,
       },
     },
     update: {},
     create: {
       repoUrl: 'url de repo',
       description: 'Entrega de la tarea 1',
-      studentId: alumno.id,
+      studentId: alumnoCurso1.id,
       taskId: tarea1.id,
     },
   });
@@ -132,14 +156,14 @@ async function main() {
     where: {
       taskId_studentId: {
         taskId: tarea1.id,
-        studentId: alumno2.id,
+        studentId: alumnoCurso2.id,
       },
     },
     update: {},
     create: {
       repoUrl: 'url de repo',
       description: 'Entrega de la tarea 1',
-      studentId: alumno2.id,
+      studentId: alumnoCurso2.id,
       taskId: tarea1.id,
       feedback: 'Entrega corregida',
       grade: 5,

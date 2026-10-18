@@ -8,49 +8,55 @@ datasource db {
 }
 
 model User {
-  id             String          @id @default(uuid())
-  email          String          @unique
-  name           String
-  age            Int?
-  gender         Gender?
-  password       String
-  role           Role
-  createdAt      DateTime        @default(now())
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  age       Int?
+  gender    Gender?
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
   taughtCourses  Course[]        @relation("ProfessorCourses")
   courseStudents CourseStudent[]
-  submissions    Submission[]
   courses        Course[]        @relation("StudentCourses")
 }
 
 model Course {
-  id             String          @id @default(uuid())
-  name           String          @unique
-  description    String
-  createdAt      DateTime        @default(now())
-  professorId    String
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String
+  professorId String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
   professor      User            @relation("ProfessorCourses", fields: [professorId], references: [id])
+  students       User[]          @relation("StudentCourses")
   courseStudents CourseStudent[]
   tasks          Task[]
-  students       User[]          @relation("StudentCourses")
 }
 
 model CourseStudent {
   id        String @id @default(uuid())
   courseId  String
   studentId String
-  course    Course @relation(fields: [courseId], references: [id])
-  student   User   @relation(fields: [studentId], references: [id])
+
+  course      Course       @relation(fields: [courseId], references: [id])
+  student     User         @relation(fields: [studentId], references: [id])
+  submissions Submission[]
 
   @@unique([courseId, studentId])
 }
 
 model Task {
-  id          String       @id @default(uuid())
-  title       String      @unique
+  id          String    @id @default(uuid())
+  title       String
   description String
   dueDate     DateTime?
-  createdAt   DateTime     @default(now())
+  createdAt   DateTime  @default(now())
   courseId    String
+
   submissions Submission[]
   course      Course       @relation(fields: [courseId], references: [id])
 }
@@ -64,8 +70,9 @@ model Submission {
   feedback    String?
   taskId      String
   studentId   String
-  student     User     @relation(fields: [studentId], references: [id])
-  task        Task     @relation(fields: [taskId], references: [id])
+
+  student CourseStudent @relation(fields: [studentId], references: [id])
+  task    Task          @relation(fields: [taskId], references: [id])
 
   @@unique([taskId, studentId])
 }

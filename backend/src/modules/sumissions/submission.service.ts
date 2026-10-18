@@ -42,9 +42,13 @@ export class SubmissionService {
             submissions: {
               include: {
                 student: {
-                  select: {
-                    name: true,
-                    email: true,
+                  include: {
+                    student: {
+                      select: {
+                        name: true,
+                        email: true,
+                      },
+                    },
                   },
                 },
               },
