@@ -9,22 +9,16 @@ Content-Type: application/json
   "password": "123456"
 }
 
-### 
-
-### TOKEN ID ###
-@token = {{login.response.body.token}}
 
 ###
 
 ### Get Courses ###
 GET http://localhost:3000/courses
-Authorization: Bearer {{token}}
 
 ###
 
 ### Create Courses ###
 POST http://localhost:3000/courses
-Authorization: Bearer {{token}}
 content-type: application/json
 
 {
@@ -43,14 +37,12 @@ content-type: application/json
 
 ### Get Course By Id ###
 GET http://localhost:3000/courses/{{courseId}}
-Authorization: Bearer {{token}}
 
 ###
 
 ### Add Student to Course ###
 
 PUT http://localhost:3000/courses/{{courseId}}/addStudents
-Authorization: Bearer {{token}}
 content-type: application/json
 
 {
@@ -66,7 +58,6 @@ content-type: application/json
 
 ### Add Task of Course ###
 POST http://localhost:3000/courses/{{courseId}}/tasks
-Authorization: Bearer {{token}}
 content-type: application/json
 
 {
@@ -79,7 +70,6 @@ content-type: application/json
 
 ### Get Tasks of course ###
 GET http://localhost:3000/courses/{{courseId}}/tasks
-Authorization: Bearer {{token}}
 
 ###
 
@@ -102,20 +92,15 @@ Content-Type: application/json
 
 ### 
 
-### TOKEN ALUMNO ###
-@tokenAlumno = {{loginAlumno.response.body.token}}
-
 ###
 
 ### Get Submissions of Task ###
 GET http://localhost:3000/courses/{{courseId}}/tasks/{{taskId}}/submissions
-Authorization: Bearer {{token}}
 
 ###
 
 ### Submit Submissions of Task ###
 POST http://localhost:3000/courses/{{courseId}}/tasks/{{taskId}}/submissions
-Authorization: Bearer {{tokenAlumno}}
 content-type: application/json
 
 {
@@ -132,7 +117,6 @@ content-type: application/json
 
 ### Update Submissions of Task ###
 PATCH http://localhost:3000/courses/{{courseId}}/tasks/{{taskId}}/submissions/{{submissionId}}/grade
-Authorization: Bearer {{token}}
 content-type: application/json
 
 {

@@ -22,12 +22,12 @@ Content-Type: application/json
 
 ###
 
-### TOKEN ID ###
-@token = {{login.response.body.token}}
+### LOGOUT ###
 
-###
+POST http://localhost:3000/auth/logout
 
 ### OBTENER INFORMACIÓN DE USUARIO ###
 
 GET http://localhost:3000/auth/userInfo
-Authorization: Bearer {{token}}
+
+###

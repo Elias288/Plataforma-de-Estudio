@@ -4,11 +4,18 @@ import { authRouter } from './modules/auth/auth.routes';
 import courseRoutes from './modules/courses/course.routes';
 import { errorHandler } from './middlewares/error.middleware';
 import { userRouter } from './modules/user/user.routes';
+import cookieParser from 'cookie-parser';
 
 export const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: 'http://localhost:5173',
+    credentials: true,
+  }),
+);
 app.use(express.json());
+app.use(cookieParser());
 
 app.use('/auth', authRouter);
 app.use('/user', userRouter);

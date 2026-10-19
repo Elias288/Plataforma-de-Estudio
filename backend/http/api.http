@@ -1,0 +1,53 @@
+@URL_API =  http://localhost:3000
+
+################################# REGISTRAR USUARIO #################################
+POST {{URL_API}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "password": "123456",
+  "role": "ADMIN"
+}
+
+###
+
+#################################### LOGIN ADMIN ####################################
+# @name login
+POST {{URL_API}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@instituto.com",
+  "password": "123456"
+}
+
+###
+
+################################## LOGIN PROFESOR ##################################
+# @name login
+POST {{URL_API}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "profesor@instituto.com",
+  "password": "123456"
+}
+
+###
+
+###################################### LOGOUT ######################################
+
+POST {{URL_API}}/auth/logout
+
+### OBTENER INFORMACIÓN DE USUARIO ###
+
+GET {{URL_API}}/auth/userInfo
+
+###
+
+#################################### LIST USERS ####################################
+
+GET {{URL_API}}/user/
+
+###

@@ -1,30 +1,39 @@
 import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '@/config/env';
+import { prisma } from '@/config/db';
+import { AppError } from '@/errors/app.error';
 
 interface JwtPayload {
   userId: string;
   role: string;
 }
 
-export function authenticate(req: Request, res: Response, next: NextFunction) {
-  const authHeader = req.headers.authorization;
-  if (!authHeader)
-    return res.status(401).json({ message: 'Falta Authorization header' });
+/**
+ * Middleware que captura el token de acceso y lo valida.
+ * Ref: decision-autenticacion-por-cookie.md
+ */
+export async function authenticate(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  const token = req.cookies.access_token;
 
-  const [type, token] = authHeader.split(' ');
-
-  if (type !== 'Bearer' || !token)
-    return res
-      .status(401)
-      .json({ message: 'Formato invalido del Authorization' });
+  if (!token || typeof token !== 'string')
+    return res.status(401).json({ message: 'No autenticado' });
 
   try {
     const payload = jwt.verify(token, env.JWT_SECRET) as JwtPayload;
 
+    const user = await prisma.user.findUnique({
+      where: { id: payload.userId },
+    });
+    if (!user) throw new AppError('Usuario no encontrado', 404);
+
     req.user = {
-      id: payload.userId,
-      role: payload.role as any,
+      id: user.id,
+      role: user.role,
     };
     next();
   } catch {

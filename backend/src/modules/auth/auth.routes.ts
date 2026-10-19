@@ -14,5 +14,5 @@ authRouter.post(
 );
 
 authRouter.post('/login', AuthController.login);
-
+authRouter.post('/logout', authenticate, AuthController.logout);
 authRouter.get('/userInfo', authenticate, AuthController.userInfo);

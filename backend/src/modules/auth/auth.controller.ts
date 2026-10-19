@@ -18,6 +18,9 @@ export class AuthController {
     res.status(201).json({ id: user.id, email: user.email });
   }
 
+  /**
+   * Recibe la información y almacena el token generado en las cookies
+   */
   static async login(req: Request, res: Response) {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json(parsed.error);
@@ -26,7 +29,33 @@ export class AuthController {
       parsed.data.email,
       parsed.data.password,
     );
-    return res.json(result);
+
+    res.cookie('access_token', result.token, {
+      httpOnly: false,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 15 * 60 * 1000,
+      path: '/',
+    });
+
+    return res.json({
+      message: 'Usuario logueado exitosamente',
+      user: result.user,
+    });
+  }
+
+  /**
+   * Revoca la validez del token de acceso guardado en la cookie
+   */
+  static logout(req: Request, res: Response) {
+    res.clearCookie('access_token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      path: '/',
+    });
+
+    res.sendStatus(204);
   }
 
   static async userInfo(req: Request, res: Response) {
