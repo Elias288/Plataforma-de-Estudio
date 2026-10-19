@@ -4,7 +4,7 @@ import { authenticate } from '@/middlewares/auth.middleware';
 import { validateParams } from '@/middlewares/params.middleware';
 import { submissionIdSchema } from './submission.dto';
 import { authorizeRole } from '@/middlewares/role.middleware';
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 
 const router = Router({ mergeParams: true });
 

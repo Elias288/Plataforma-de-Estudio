@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate } from '@/middlewares/auth.middleware';
 import { authorizeRole } from '@/middlewares/role.middleware';
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 import { CourseController } from './course.controller';
 import { validateParams } from '@/middlewares/params.middleware';
 import { courseIdSchema } from './course.dto';

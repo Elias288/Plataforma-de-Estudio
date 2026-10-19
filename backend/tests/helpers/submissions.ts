@@ -1,5 +1,5 @@
-import { PrismaClient, Prisma } from '@prisma/client';
-import { DefaultArgs } from '@prisma/client/runtime/library';
+import { PrismaClient, Prisma } from '@/generated/prisma/client';
+import { DefaultArgs } from '@prisma/client/runtime/client';
 
 type CreateSubmissionInput = {
   prisma: PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>;

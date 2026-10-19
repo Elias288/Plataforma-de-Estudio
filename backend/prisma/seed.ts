@@ -1,14 +1,21 @@
-import { Gender, PrismaClient, Role } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { Gender, PrismaClient, Role } from '@/generated/prisma/client';
 import bcrypt from 'bcrypt';
+import 'dotenv/config';
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+const prismaDB = new PrismaClient({
+  adapter,
+});
 
 async function main() {
   console.log('🌱 Cargando base de datos...');
 
   const password = await bcrypt.hash('123456', 10);
 
-  await prisma.user.upsert({
+  await prismaDB.user.upsert({
     where: { email: 'admin@instituto.com' },
     update: {},
     create: {
@@ -19,7 +26,7 @@ async function main() {
     },
   });
 
-  const profesor = await prisma.user.upsert({
+  const profesor = await prismaDB.user.upsert({
     where: { email: 'profesor@instituto.com' },
     update: {},
     create: {
@@ -30,7 +37,7 @@ async function main() {
     },
   });
 
-  const profesor2 = await prisma.user.upsert({
+  const profesor2 = await prismaDB.user.upsert({
     where: { email: 'profesor2@instituto.com' },
     update: {},
     create: {
@@ -41,7 +48,7 @@ async function main() {
     },
   });
 
-  const alumno = await prisma.user.upsert({
+  const alumno = await prismaDB.user.upsert({
     where: { email: 'alumno@instituto.com' },
     update: {},
     create: {
@@ -52,7 +59,7 @@ async function main() {
     },
   });
 
-  const alumno2 = await prisma.user.upsert({
+  const alumno2 = await prismaDB.user.upsert({
     where: { email: 'alumno2@instituto.com' },
     update: {},
     create: {
@@ -63,7 +70,7 @@ async function main() {
     },
   });
 
-  const curso = await prisma.course.upsert({
+  const curso = await prismaDB.course.upsert({
     where: { name: 'Backend I' },
     update: {},
     create: {
@@ -76,7 +83,7 @@ async function main() {
     },
   });
 
-  const curso2 = await prisma.course.upsert({
+  const curso2 = await prismaDB.course.upsert({
     where: { name: 'Backend II' },
     update: {},
     create: {
@@ -89,7 +96,7 @@ async function main() {
     },
   });
 
-  const alumnoCurso1 = await prisma.courseStudent.upsert({
+  const alumnoCurso1 = await prismaDB.courseStudent.upsert({
     where: {
       courseId_studentId: {
         courseId: curso.id,
@@ -103,7 +110,7 @@ async function main() {
     },
   });
 
-  const alumnoCurso2 = await prisma.courseStudent.upsert({
+  const alumnoCurso2 = await prismaDB.courseStudent.upsert({
     where: {
       courseId_studentId: {
         courseId: curso.id,
@@ -117,7 +124,7 @@ async function main() {
     },
   });
 
-  const tarea1 = await prisma.task.create({
+  const tarea1 = await prismaDB.task.create({
     data: {
       title: 'Tarea 1',
       description: 'Descripción de la tarea 1',
@@ -125,7 +132,7 @@ async function main() {
     },
   });
 
-  await prisma.task.create({
+  await prismaDB.task.create({
     data: {
       title: 'Tarea 2',
       description: 'Descripción de la tarea 2',
@@ -135,7 +142,7 @@ async function main() {
   });
 
   /* Tarea no corregida */
-  await prisma.submission.upsert({
+  await prismaDB.submission.upsert({
     where: {
       taskId_studentId: {
         taskId: tarea1.id,
@@ -152,7 +159,7 @@ async function main() {
   });
 
   /* Tarea corregida */
-  await prisma.submission.upsert({
+  await prismaDB.submission.upsert({
     where: {
       taskId_studentId: {
         taskId: tarea1.id,
@@ -177,4 +184,4 @@ main()
     console.error(e);
     process.exit(1);
   })
-  .finally(() => prisma.$disconnect);
+  .finally(() => prismaDB.$disconnect);

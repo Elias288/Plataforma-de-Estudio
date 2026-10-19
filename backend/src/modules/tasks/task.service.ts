@@ -1,4 +1,4 @@
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 import { CreateTaskDto } from './task.dto';
 import { prisma } from '@/config/db';
 import { AppError } from '@/errors/app.error';

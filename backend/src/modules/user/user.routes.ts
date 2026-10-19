@@ -1,6 +1,6 @@
 import { authenticate } from '@/middlewares/auth.middleware';
 import { Router } from 'express';
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 import { UserController } from './user.controller';
 import { authorizeRole } from '@/middlewares/role.middleware';
 

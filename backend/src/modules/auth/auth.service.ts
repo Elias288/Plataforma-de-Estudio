@@ -1,4 +1,4 @@
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 import { prisma } from '@/config/db';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';

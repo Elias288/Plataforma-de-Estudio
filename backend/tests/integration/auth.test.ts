@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { app } from '@/app';
 import { describe, it, expect } from 'vitest';
-import { Gender, PrismaClient, Role } from '@prisma/client';
+import { Gender, PrismaClient, Role } from '@/generated/prisma/client';
 import { createUser } from '../helpers/users';
 import { loginUser } from '../helpers/auth';
 import { createCourse } from '../helpers/courses';

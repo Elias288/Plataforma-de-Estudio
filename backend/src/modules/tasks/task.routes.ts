@@ -5,7 +5,7 @@ import { TaskController } from './task.controller';
 import { courseIdSchema } from '@/modules/courses/course.dto';
 import taskSubmissionRoutes from '@/modules/sumissions/taskSubmission.routes';
 import { authorizeRole } from '@/middlewares/role.middleware';
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 
 const router = Router({ mergeParams: true });
 

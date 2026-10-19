@@ -1,4 +1,4 @@
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma/client';
 import { NextFunction, Request, Response } from 'express';
 
 export function authorizeRole(allowedRoles: Role[]) {

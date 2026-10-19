@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { app } from '@/app';
-import { Gender, PrismaClient, Role } from '@prisma/client';
+import { Gender, PrismaClient, Role } from '@/generated/prisma/client';
 import { loginUser } from '../helpers/auth';
 import { createUser } from '../helpers/users';
 

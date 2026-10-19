@@ -4,7 +4,7 @@ import { createCourse } from '../helpers/courses';
 import { loginUser } from '../helpers/auth';
 import request from 'supertest';
 import { describe, it, expect } from 'vitest';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '@/generated/prisma/client';
 
 const prisma = new PrismaClient();
 

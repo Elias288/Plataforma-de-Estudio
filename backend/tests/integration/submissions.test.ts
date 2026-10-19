@@ -5,7 +5,7 @@ import request from 'supertest';
 import { describe, it, expect } from 'vitest';
 import { createTask } from '../helpers/tasks';
 import { loginUser } from '../helpers/auth';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '@/generated/prisma/client';
 import { createSubmission } from '../helpers/submissions';
 
 const prisma = new PrismaClient();

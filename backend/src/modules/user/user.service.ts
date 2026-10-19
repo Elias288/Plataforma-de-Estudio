@@ -1,6 +1,6 @@
 import { prisma } from '@/config/db';
 import { AppError } from '@/errors/app.error';
-import { Prisma, Role } from '@prisma/client';
+import { Prisma, Role } from '@/generated/prisma/client';
 
 type UpdateUserParams = {
   updatedUserId: string;
