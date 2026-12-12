@@ -35,6 +35,20 @@ model Course {
   students       User[]          @relation("StudentCourses")
   courseStudents CourseStudent[]
   tasks          Task[]
+  subjects       Subjects[]      @relation("CourseSubjects")
+}
+
+model Subjects {
+  id       String @id @default(uuid())
+  title    String @unique
+  courseId String
+  tags     String
+  content  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course Course @relation("CourseSubjects", fields: [courseId], references: [id])
 }
 
 model CourseStudent {

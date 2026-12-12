@@ -1,0 +1,48 @@
+@URL_API =  http://localhost:3000
+
+### Login ###
+# @name login
+POST {{URL_API}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "alumno@instituto.com",
+  "password": "123456"
+}
+###
+
+### Get Courses ###
+GET {{URL_API}}/courses
+###
+
+### Course Id ###
+@courseId=e2647e4f-2545-4aef-9a8b-257c675fe6b7
+###
+
+### Get Course By Id ###
+GET {{URL_API}}/courses/{{courseId}}
+###
+
+### Get Course Subjects ###
+GET {{URL_API}}/courses/{{courseId}}/subjects/
+###
+
+### Subject ID ###
+@subjectId=b9265a23-adbe-4de0-a474-98bd890b9d32
+###
+
+### Get Course Subjects ###
+GET {{URL_API}}/courses/{{courseId}}/subjects/{{subjectId}}
+###
+
+### Create Subject ###
+POST {{URL_API}}/courses/{{courseId}}/subjects/
+content-type: application/json
+
+{
+  "title": "Tema 2",
+  "courseId": "e2647e4f-2545-4aef-9a8b-257c675fe6b7",
+  "tags": "",
+  "content": "descipción 2"
+}
+###

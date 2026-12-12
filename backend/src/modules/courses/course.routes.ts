@@ -7,6 +7,7 @@ import { validateParams } from '@/middlewares/params.middleware';
 import { courseIdSchema } from './course.dto';
 import taskRouter from '@/modules/tasks/task.routes';
 import submissionRouter from '@/modules/sumissions/submission.routes';
+import { subjectRouter } from '@/modules/subjects/subject.routes';
 
 const router = Router();
 
@@ -44,5 +45,6 @@ router.post(
 
 router.use('/:id/tasks', taskRouter);
 router.use('/:id/submissions', submissionRouter);
+router.use('/:id/subjects', subjectRouter);
 
 export default router;
