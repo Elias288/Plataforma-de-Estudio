@@ -1,9 +1,8 @@
 import CardStyled from '@/components/styles/Card.style';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import { useUserProfile } from '@/hooks/useUserProfile';
 
-type Props = {};
-const PerfilPage = ({}: Props) => {
+const PerfilPage = () => {
   const { logout } = useAuth();
   const { perfil, loading, error } = useUserProfile();
 

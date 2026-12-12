@@ -1,20 +1,19 @@
 import UserLogo from '@/assets/user.svg?react';
 import SignOutLogo from '@/assets/signOut.svg?react';
 import Perfil from '@/assets/user.svg?react';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useUserProfile } from '@/hooks/useUserProfile';
 
-type Props = {};
-const PerfilButton = ({}: Props) => {
+const PerfilButton = () => {
   const { perfil } = useUserProfile();
   const [open, setOpen] = useState<boolean>(false);
   const [height, setHeight] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
 
   const { logout } = useAuth();
-  let navigate = useNavigate();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (contentRef.current) setHeight(contentRef.current.scrollHeight);

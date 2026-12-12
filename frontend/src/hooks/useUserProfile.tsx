@@ -1,5 +1,5 @@
 import api from '@/api/client';
-import { useAuth } from '@/context/AuthContext';
+import { useAuth } from '@/context/useAuth';
 import type { User } from '@/types/User.type';
 import { useEffect, useState } from 'react';
 

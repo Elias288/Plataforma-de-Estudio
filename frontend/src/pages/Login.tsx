@@ -1,48 +1,26 @@
-import api from '@/api/client';
 import { FormLabel } from '@/components/styles/FormLabel.style';
-import { useAuth } from '@/context/AuthContext';
-import type { UserLoginInfo } from '@/types/User.type';
+import { useAuth } from '@/context/useAuth.tsx';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const Login = () => {
-  let navigate = useNavigate();
+  const navigate = useNavigate();
   const location = useLocation();
-  const { login, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, error, loading } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  const from = (location.state as any)?.from?.pathname || '/';
+  const from = location.state?.from?.pathname || '/';
 
   useEffect(() => {
     if (isAuthenticated) navigate(from, { replace: true });
-  }, [isAuthenticated]);
+  }, [isAuthenticated, from, navigate]);
 
-  const handleSubmit = async (e: ChangeEvent) => {
+  const handleSubmit = (e: ChangeEvent) => {
     e.preventDefault();
 
-    try {
-      setLoading(true);
-      setError(null);
-
-      const res = await api.post<{ token: string; user: UserLoginInfo }>('/auth/login', {
-        email,
-        password,
-      });
-      const { user, token } = res.data;
-
-      login(user, token);
-
-      navigate(from, { replace: true });
-    } catch (err: any) {
-      if (err.response?.status === 401) setError('Credenciales incorrectas');
-      else setError('Error del servidor');
-    } finally {
-      setLoading(false);
-    }
+    login({ email, password });
   };
 
   return (

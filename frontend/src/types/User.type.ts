@@ -20,3 +20,8 @@ export interface UserLoginInfo {
   email: string;
   role: Role;
 }
+
+export interface UserLoginInput {
+  email: string;
+  password: string;
+}
