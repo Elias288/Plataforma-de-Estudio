@@ -4,7 +4,6 @@ const globals = require('globals');
 const tsParser = require('@typescript-eslint/parser');
 const typescriptEslint = require('@typescript-eslint/eslint-plugin');
 const js = require('@eslint/js');
-const prettierPlugin = require('eslint-plugin-prettier');
 const prettierConfig = require('eslint-config-prettier');
 
 const { FlatCompat } = require('@eslint/eslintrc');
@@ -28,12 +27,12 @@ module.exports = defineConfig([
 
       parserOptions: {
         project: './tsconfig.json',
+        tsconfigRootDir: __dirname,
       },
     },
 
     plugins: {
       '@typescript-eslint': typescriptEslint,
-      prettier: prettierPlugin,
     },
 
     extends: compat.extends(
@@ -49,8 +48,8 @@ module.exports = defineConfig([
       '@typescript-eslint/consistent-type-imports': 'warn',
       '@typescript-eslint/no-misused-promises': 'off',
     },
-
-    prettierConfig,
   },
-  globalIgnores(['**/node_modules', '**/dist', 'eslint.config.cjs']),
+
+  prettierConfig,
+  globalIgnores(['**/node_modules/', '**/dist/', 'eslint.config.cjs']),
 ]);

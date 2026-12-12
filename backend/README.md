@@ -9,45 +9,44 @@ Backend de la Plataforma de Estudio
 
 ### Auth
 
-| Descripción | Método | URL | Contenido | Roles |
-| --- | --- | --- | --- | --- |
-| Registrar Usuario | `POST` | `auth/register` | [registerSchema](./src/modules/auth/auth.dto.ts) | Admin |
-| Iniciar Sesión | `POST` | `auth/login` | [loginSchema](./src/modules/auth/auth.dto.ts) | todos |
-| Obtener información | `GET` | `auth/userInfo` | - | todos |
+| Descripción         | Método | URL             | Contenido                                        | Roles |
+| ------------------- | ------ | --------------- | ------------------------------------------------ | ----- |
+| Registrar Usuario   | `POST` | `auth/register` | [registerSchema](./src/modules/auth/auth.dto.ts) | Admin |
+| Iniciar Sesión      | `POST` | `auth/login`    | [loginSchema](./src/modules/auth/auth.dto.ts)    | todos |
+| Obtener información | `GET`  | `auth/userInfo` | -                                                | todos |
 
 ### User
 
-| Descripción | Método | URL | Contenido | Roles |
-| --- | --- | --- | --- | --- |
-| Listar Usuarios | `GET` | `user/` | - | - Admin: todos los usuarios <br> - Profesor: solo alumnos
-| Actualizar información | `PATCH` | `user/:userId` | [updateUserSchema](./src/modules/user/user.dto.ts) | - todos <br> - Admin: puede cambiar roles |
-
+| Descripción            | Método  | URL            | Contenido                                          | Roles                                                     |
+| ---------------------- | ------- | -------------- | -------------------------------------------------- | --------------------------------------------------------- |
+| Listar Usuarios        | `GET`   | `user/`        | -                                                  | - Admin: todos los usuarios <br> - Profesor: solo alumnos |
+| Actualizar información | `PATCH` | `user/:userId` | [updateUserSchema](./src/modules/user/user.dto.ts) | - todos <br> - Admin: puede cambiar roles                 |
 
 ### Courses
 
-| Descripción | Método | URL | Contenido | Roles |
-| --- | --- | --- | --- | --- |
-| Listar Cursos | `GET` | `/courses` | - | - Admin: todos <br> - Profesor: los creados <br> - Alumnos: los asignados |
-| Información de Curso | `GET` | `/courses/:courseId` | - | todos |
-| Crear curso | `POST` | `/courses` | [createCourseSchema](./src/modules/courses/course.dto.ts) | - Admin: puede asignar profesor <br> - Profesor: se crea con su id |
-| Agregar alumnos | `PUT` | `/courses/:courseId/addStudents` | [addStudentSchema](./src/modules/courses/course.dto.ts) | - Admin: puede agregar a cualquier curso <br> - Profesor: solo puede agregar a sus cursos |
-| Quitar alumnos | `PUT` | `/courses/:courseId/removeStudents` | [addStudentSchema](./src/modules/courses/course.dto.ts) | - Admin: puede quitar de cualquier curso  <br> - Profesor: solo puede quitar de sus cursos |
+| Descripción          | Método | URL                                 | Contenido                                                 | Roles                                                                                     |
+| -------------------- | ------ | ----------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Listar Cursos        | `GET`  | `/courses`                          | -                                                         | - Admin: todos <br> - Profesor: los creados <br> - Alumnos: los asignados                 |
+| Información de Curso | `GET`  | `/courses/:courseId`                | -                                                         | todos                                                                                     |
+| Crear curso          | `POST` | `/courses`                          | [createCourseSchema](./src/modules/courses/course.dto.ts) | - Admin: puede asignar profesor <br> - Profesor: se crea con su id                        |
+| Agregar alumnos      | `PUT`  | `/courses/:courseId/addStudents`    | [addStudentSchema](./src/modules/courses/course.dto.ts)   | - Admin: puede agregar a cualquier curso <br> - Profesor: solo puede agregar a sus cursos |
+| Quitar alumnos       | `PUT`  | `/courses/:courseId/removeStudents` | [addStudentSchema](./src/modules/courses/course.dto.ts)   | - Admin: puede quitar de cualquier curso <br> - Profesor: solo puede quitar de sus cursos |
 
 ### Tasks
 
-| Descripción | Método | URL | Contenido | Roles |
-| --- | --- | --- | --- | --- |
-| Listar tareas | `GET` | `/courses/:courseId/tasks` | - | - Admin: todos <br> - Profesor: los creados en sus cursos <br> - Alumnos: los asignados
-| Crear tarea | `POST` | `/courses/:courseId/tasks` | [CreateTaskDto](./src/modules/tasks/task.dto.ts) | - Admin: puede agregar a cualquier curso <br> - Profesor: solo puede agregar a sus cursos
+| Descripción   | Método | URL                        | Contenido                                        | Roles                                                                                     |
+| ------------- | ------ | -------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Listar tareas | `GET`  | `/courses/:courseId/tasks` | -                                                | - Admin: todos <br> - Profesor: los creados en sus cursos <br> - Alumnos: los asignados   |
+| Crear tarea   | `POST` | `/courses/:courseId/tasks` | [CreateTaskDto](./src/modules/tasks/task.dto.ts) | - Admin: puede agregar a cualquier curso <br> - Profesor: solo puede agregar a sus cursos |
 
 ### Submissions
 
-| Descripción | Método | URL | Contenido | Roles |
-| --- | --- | --- | --- | --- |
-| Listar entregas | `GET` | `/courses/:courseId/submissions` | - | todos |
-| Listar entregas de tareas | `GET` | `/courses/:courseId/tasks/:taskId/submissions` | - | todos |
-| Crear entrega | `POST` | `/courses/:courseId/tasks/:taskId/submissions` | [createSubmissionSchema](./src/modules/sumissions/submission.dto.ts) | Alumno |
-| Corregir entrega | `PATCH` | `/courses/:courseId/tasks/:taskId/submissions/:submissionId/grade` | [submitGradeSchema](./src/modules/sumissions/submission.dto.ts) | Profesor |
+| Descripción               | Método  | URL                                                                | Contenido                                                            | Roles    |
+| ------------------------- | ------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- | -------- |
+| Listar entregas           | `GET`   | `/courses/:courseId/submissions`                                   | -                                                                    | todos    |
+| Listar entregas de tareas | `GET`   | `/courses/:courseId/tasks/:taskId/submissions`                     | -                                                                    | todos    |
+| Crear entrega             | `POST`  | `/courses/:courseId/tasks/:taskId/submissions`                     | [createSubmissionSchema](./src/modules/sumissions/submission.dto.ts) | Alumno   |
+| Corregir entrega          | `PATCH` | `/courses/:courseId/tasks/:taskId/submissions/:submissionId/grade` | [submitGradeSchema](./src/modules/sumissions/submission.dto.ts)      | Profesor |
 
 ## Comenzando
 
@@ -101,7 +100,7 @@ Cargar los datos de prueba
 
 ```sh
 pnpm run seed
-# o 
+# o
 npm run seed
 ```
 

@@ -4,12 +4,13 @@
   "description": "Backend de la Plataforma de Estudio",
   "main": "index.js",
   "scripts": {
-    "dev": "ts-node-dev -r tsconfig-paths/register --respawn --transpile-only src/server.ts",
+    "dev": "ts-node-dev --watch src -r tsconfig-paths/register --respawn --transpile-only src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "seed": "tsx prisma/seed.ts",
     "test": "dotenv -e .env.test -- pnpm prisma migrate deploy && vitest"
   },
@@ -17,7 +18,7 @@
   "keywords": [],
   "author": "Elías Bianchi",
   "license": "ISC",
-  "packageManager": "pnpm@12.14.0+sha512.c18ba6d87993d3d164cb5e8948f32b2c06ee854487e06cd8d86781342fb3e5bb4634367034711e86802baa9c37bea906ce1929ad08d70884c97d801df13389a6",
+  "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369",
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "7.9.1",
@@ -29,7 +30,7 @@
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
     "tsconfig-paths": "^4.2.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
@@ -46,7 +47,7 @@
     "dotenv-cli": "^11.0.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.15.0",
     "prettier": "^3.8.1",
     "prisma": "7.9.1",
     "supertest": "^7.2.2",
