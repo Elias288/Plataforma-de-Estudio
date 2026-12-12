@@ -1,0 +1,68 @@
+@URL_API =  http://localhost:3000
+@courseId=e2647e4f-2545-4aef-9a8b-257c675fe6b7
+
+####################################### LOGIN #######################################
+# @name login
+POST {{URL_API}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "alumno@instituto.com",
+  "password": "123456"
+}
+
+###
+
+@userId = {{login.response.body.user.id}}
+
+################################ Add Task of Course ################################
+POST {{URL_API}}/courses/{{courseId}}/tasks
+content-type: application/json
+
+{
+  "title": "TP 1",
+  "description": "API REST con Express",
+  "dueDate": "2026-02-10T23:59:00.000Z"
+}
+
+###
+
+############################### Get Tasks of course ###############################
+GET {{URL_API}}/courses/{{courseId}}/tasks
+
+###
+
+##################################### Task Id #####################################
+@taskId=6a6a37bf-9248-4aa4-99e2-5457d18ccc51
+
+###
+
+###################################################################################
+#                                   SUBMISSIONS                                   #
+###################################################################################
+
+################################ Create Submission ################################
+
+POST {{URL_API}}/courses/{{courseId}}/tasks/{{taskId}}/submissions
+Content-Type: application/json
+
+{
+  "description": "Descripción de la tarea 3",
+  "repoUrl": "https://github.com/Programacion-Web-Full-Stack-PCom/tienda-fullstack/blob/main/tienda-api/test/compras.http"
+}
+
+################################## Submission Id ##################################
+@submissionId=a7ebcecb-8ccb-4ca0-9dc7-4666df2e845b
+
+###
+
+########################### Update Submissions of Task ###########################
+PATCH {{URL_API}}/courses/{{courseId}}/tasks/{{taskId}}/submissions/{{submissionId}}/grade
+content-type: application/json
+
+{
+  "grade": 85,
+  "feedback": "Horrible, dedicate a la cocina."
+}
+
+###

@@ -5,8 +5,13 @@ import { Gender, PrismaClient, Role } from '@/generated/prisma/client';
 import { createUser } from '../helpers/users';
 import { loginUser } from '../helpers/auth';
 import { createCourse } from '../helpers/courses';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { env } from '@/config/env';
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({
+  connectionString: env.DATABASE_URL,
+});
+const prisma = new PrismaClient({ adapter });
 
 describe('Auth', () => {
   describe('GET', () => {

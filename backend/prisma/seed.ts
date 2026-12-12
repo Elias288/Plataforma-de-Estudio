@@ -1,5 +1,5 @@
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Gender, PrismaClient, Role } from '@/generated/prisma/client';
+import { PrismaClient, Role } from '@/generated/prisma/client';
 import bcrypt from 'bcrypt';
 import 'dotenv/config';
 

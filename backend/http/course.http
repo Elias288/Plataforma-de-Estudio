@@ -1,0 +1,62 @@
+@URL_API =  http://localhost:3000
+
+####################################### LOGIN #######################################
+# @name login
+POST {{URL_API}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "profesor@instituto.com",
+  "password": "123456"
+}
+
+###
+
+@userId = {{login.response.body.user.id}}
+
+#################################### Get Courses ####################################
+GET {{URL_API}}/courses
+
+###
+
+################################## Create Courses ##################################
+POST {{URL_API}}/courses
+content-type: application/json
+
+{
+  "name": "Backend III",
+  "description": "Curso de backend con Node.js",
+  "professorId": "{{userId}}",
+  "studentsIds": []
+}
+
+###
+
+### Course Id ###
+@courseId=e2647e4f-2545-4aef-9a8b-257c675fe6b7
+
+###
+
+################################# Get Course By Id #################################
+GET {{URL_API}}/courses/{{courseId}}
+
+###
+
+################################# Get Course Submissions #################################
+GET {{URL_API}}/courses/{{courseId}}/submissions
+
+###
+
+############################## Add Student to Course ##############################
+
+PUT {{URL_API}}/courses/{{courseId}}/addStudents
+content-type: application/json
+
+{
+  "students": [
+    "b537aa9e-eb1a-491f-a37d-01c8811ab224"
+  ]
+}
+
+
+###

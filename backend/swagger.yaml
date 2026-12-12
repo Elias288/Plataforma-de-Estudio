@@ -1,0 +1,418 @@
+openapi: 3.0.3
+info:
+  title: Plataforma de Estudio API
+  description: |-
+    [![Static Badge](https://img.shields.io/badge/Backend%20-%20link%20-%20brightgreen)](https://github.com/Elias288/Plataforma-de-Estudio/)
+
+    API del backend para la plataforma de estudio
+  version: 1.2.0
+
+servers:
+  - url: http://localhost:3000
+
+tags:
+  - name: Auth
+  - name: Users
+  - name: Courses
+  - name: Tasks
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Iniciar sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+            example:
+              email: 'alumno@instituto.com'
+              password: '123456'
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Login'
+
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Crear usuario
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+      responses:
+        '200':
+          description: Ok
+
+  /auth/userInfo:
+    get:
+      tags: [Auth]
+      summary: Obtener información del usuario logueado.
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInfo'
+
+  /users:
+    get:
+      tags: [Users]
+      summary: Obtener todos los usuarios
+      responses:
+        '200':
+          description: Lista de usuarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+
+  /users/{id}:
+    # get:
+    #   tags: [Users]
+    #   summary: Obtener usuario por ID
+    #   parameters:
+    #     - name: id
+    #       in: path
+    #       required: true
+    #       schema:
+    #         type: string
+    #   responses:
+    #     '200':
+    #       description: Usuario encontrado
+    #       content:
+    #         application/json:
+    #           schema:
+    #             $ref: '#/components/schemas/User'
+
+    patch:
+      tags: [Users]
+      summary: Actualizar información de usuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUser'
+      responses:
+        '200':
+          description: Ok
+    # put:
+    #   tags: [Users]
+    #   summary: Actualizar usuario
+    #   parameters:
+    #     - name: id
+    #       in: path
+    #       required: true
+    #       schema:
+    #         type: string
+    #   requestBody:
+    #     content:
+    #       application/json:
+    #         schema:
+    #           $ref: '#/components/schemas/UpdateUser'
+    #   responses:
+    #     '200':
+    #       description: Usuario actualizado
+
+    # delete:
+    #   tags: [Users]
+    #   summary: Eliminar usuario
+    #   parameters:
+    #     - name: id
+    #       in: path
+    #       required: true
+    #       schema:
+    #         type: string
+    #   responses:
+    #     '204':
+    #       description: Usuario eliminado
+
+  /courses:
+    get:
+      tags: [Courses]
+      summary: Obtener cursos
+      description: |-
+        - Los administradores pueden obtener todos los cursos
+        - Los profesores únicamente pueden obtener sus cursos
+        - Los alumno únicamente pueden obtener sus cursos asignados
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de cursos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+
+    post:
+      tags: [Courses]
+      summary: Crear curso
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCourse'
+      responses:
+        '201':
+          description: Curso creado
+
+  /courses/{id}:
+    get:
+      tags: [Courses]
+      summary: Obtener información de curso
+      security:
+        - BearerAuth: []
+      description: Todos los usuarios pueden obtener información de un curso
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseInfo'
+
+  /tasks:
+    get:
+      tags: [Tasks]
+      summary: Obtener tareas
+      responses:
+        '200':
+          description: Lista de tareas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+
+    post:
+      tags: [Tasks]
+      summary: Crear tarea
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTask'
+      responses:
+        '201':
+          description: Tarea creada
+
+components:
+  schemas:
+    Login:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/LoginInfo'
+
+    Register:
+      type: object
+      required:
+        - email
+        - password
+        - role
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+          minimum: 6
+        role:
+          type: string
+          enum: [ADMIN, PROFESOR, ALUMNO]
+        name:
+          type: string
+        age:
+          type: number
+        gender:
+          type: string
+          enum: [MALE, FEMALE]
+
+    LoginInfo:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+
+    CreateUser:
+      type: object
+      required:
+        - name
+        - email
+        - password
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+
+    UpdateUser:
+      allOf:
+        - $ref: '#/components/schemas/User'
+        - type: object
+          properties:
+            password:
+              type: string
+
+    User:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        age:
+          type: number
+          nullable: true
+        gender:
+          type: string
+          enum: [MALE, FEMALE]
+          nullable: true
+        role:
+          type: string
+          enum: [ADMIN, PROFESOR, ALUMNO]
+
+    UserInfo:
+      allOf:
+        - $ref: '#/components/schemas/User'
+        - type: object
+          properties:
+            createdAt:
+              type: string
+            courses:
+              type: array
+              items:
+                type: object
+                $ref: '#/components/schemas/Course'
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+        professorId:
+          type: string
+
+    CourseInfo:
+      allOf:
+        - $ref: '#/components/schemas/Course'
+        - type: object
+          properties:
+            professor:
+              type: object
+              properties:
+                id:
+                  type: string
+                email:
+                  type: string
+            students:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+            tasks:
+              type: array
+              items:
+                type: object
+                $ref: '#/components/schemas/Task'
+
+    CreateCourse:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        dueDate:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+
+    CreateTask:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        courseId:
+          type: string
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
