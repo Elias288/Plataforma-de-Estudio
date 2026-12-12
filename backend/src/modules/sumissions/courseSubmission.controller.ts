@@ -2,19 +2,30 @@ import { Request, Response } from 'express';
 import { AppError } from '@/errors/app.error';
 import { SubmissionService } from './submission.service';
 import { createSubmissionSchema, submitGradeSchema } from './submission.dto';
+import * as z from 'zod';
 
 export class SubmissionController {
   static async submit(req: Request, res: Response) {
-    const { taskId } = req.params;
-    const user = req.user!;
-    const data = createSubmissionSchema.parse(req.body);
+    try {
+      const { taskId } = req.params;
+      const user = req.user!;
+      const data = createSubmissionSchema.parse(req.body);
 
-    if (Array.isArray(taskId))
-      return new AppError('Error con el parámetro ingresado', 400);
+      if (Array.isArray(taskId))
+        return new AppError('Error con el parámetro ingresado', 400);
 
-    const submission = await SubmissionService.submit(taskId, user.id, data);
+      const submission = await SubmissionService.submit(taskId, user.id, data);
 
-    res.status(201).json(submission);
+      res.status(201).json(submission);
+    } catch (error) {
+      if (error instanceof z.ZodError)
+        throw new AppError(
+          error.issues.map((issue) => issue.message).join(', '),
+          400,
+        );
+
+      throw error;
+    }
   }
 
   static async listCourseSubmissions(req: Request, res: Response) {

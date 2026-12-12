@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from 'express';
-import { z, ZodType } from 'zod';
+import type { NextFunction, Request, Response } from 'express';
+import { z, type ZodType } from 'zod';
 
 export const validateParams =
   (schema: ZodType<any>) =>

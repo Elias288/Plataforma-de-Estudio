@@ -1,4 +1,4 @@
-import { Role } from '@/generated/prisma/client';
+import { type Role } from '@/generated/prisma/client';
 import { prisma } from '@/config/db';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
@@ -52,15 +52,21 @@ export class AuthService {
   }
 
   static async getUserInfo(user_id: string) {
-    return await prisma.user.findUnique({
+    const res = await prisma.user.findUnique({
       where: { id: user_id },
       include: {
-        courses: {},
+        courses: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
       },
       omit: {
         password: true,
-        id: true,
       },
     });
+
+    return res;
   }
 }

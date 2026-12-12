@@ -1,20 +1,26 @@
 import { Role } from '@/generated/prisma/client';
 import { prisma } from '@/config/db';
-import { CreateCourseDto, StudentsCourseDto } from './course.dto';
+import type { CreateCourseDto, StudentsCourseDto } from './course.dto';
 import { AppError } from '@/errors/app.error';
 
 export class CourseService {
   static async create(data: CreateCourseDto) {
-    return prisma.course.create({
-      data: {
-        name: data.name,
-        description: data.description,
-        professorId: data.professorId,
-        students: {
-          connect: data.studentsIds?.map((id) => ({ id })) ?? [],
+    try {
+      const res = await prisma.course.create({
+        data: {
+          name: data.name,
+          description: data.description,
+          professorId: data.professorId,
+          students: {
+            connect: data.studentsIds?.map((id: string) => ({ id })) ?? [],
+          },
         },
-      },
-    });
+      });
+      return res;
+    } catch (error) {
+      console.error(error);
+      throw new AppError('Error al crear el curso', 400);
+    }
   }
 
   static async addAlumnoToCourse(
@@ -58,7 +64,7 @@ export class CourseService {
       where: { id: courseId },
       data: {
         students: {
-          set: alumnos.students.map((id) => ({ id })),
+          set: alumnos.students.map((id: string) => ({ id })),
         },
       },
       include: { students: true },
@@ -106,7 +112,7 @@ export class CourseService {
       where: { id: course.id },
       data: {
         students: {
-          disconnect: alumnos.students.map((id) => ({ id })),
+          disconnect: alumnos.students.map((id: string) => ({ id })),
         },
       },
       include: { students: true },
@@ -144,11 +150,21 @@ export class CourseService {
           select: {
             id: true,
             email: true,
+            name: true,
           },
         },
         tasks: {
           omit: {
             courseId: true,
+          },
+        },
+        subjects: {
+          select: {
+            id: true,
+            content: true,
+            createdAt: true,
+            title: true,
+            tags: true,
           },
         },
       },

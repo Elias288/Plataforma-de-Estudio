@@ -4,33 +4,66 @@ import { AppError } from '@/errors/app.error';
 import { CreateSubmissionDto, SubmitGradeDto } from './submission.dto';
 
 export class SubmissionService {
+  /**
+   * Para crear una entrega se tiene que validar que el estudiante que la cree
+   * está registrado en el curso de la tarea.
+   */
   static async submit(
     taskId: string,
     userId: string,
     data: CreateSubmissionDto,
   ) {
-    const task = await prisma.task.findUnique({
-      where: { id: taskId },
-      include: {
-        course: {
-          include: {
-            students: { select: { id: true } },
+    try {
+      const task = await prisma.task.findUnique({
+        where: { id: taskId },
+        include: {
+          course: {
+            include: {
+              courseStudents: {
+                select: {
+                  id: true,
+                  studentId: true,
+                },
+              },
+            },
           },
         },
-      },
-    });
-    if (!task) throw new AppError('Tarea no encontrada', 404);
+      });
+      if (!task) throw new AppError('Tarea no encontrada', 404);
 
-    const isStudent = task.course.students.some((s) => s.id === userId);
-    if (!isStudent) throw new AppError('Alumno no inscrito al curso', 403);
+      const studentCourse = task.course.courseStudents.find(
+        (s) => s.studentId === userId,
+      );
+      if (!studentCourse)
+        throw new AppError('Alumno no inscrito al curso', 403);
 
-    return prisma.submission.create({
-      data: {
-        ...data,
-        taskId,
-        studentId: userId,
-      },
-    });
+      return await prisma.submission.create({
+        data: {
+          ...data,
+          taskId,
+          studentId: studentCourse.id,
+        },
+      });
+    } catch (error) {
+      if (error instanceof AppError) throw error;
+
+      /* Si el error que aparece es de prisma y es el P2002 significa que el
+      alumno ya realizó una entrega */
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new AppError(
+          'El alumno ya realizó una entrega para esta tarea',
+          409,
+        );
+      }
+
+      console.error(error);
+      throw new AppError('Error al entregar la tarea', 500);
+    }
   }
 
   static async listByCourse(userId: string, role: Role, courseId: string) {
@@ -39,20 +72,7 @@ export class SubmissionService {
       include: {
         tasks: {
           include: {
-            submissions: {
-              include: {
-                student: {
-                  include: {
-                    student: {
-                      select: {
-                        name: true,
-                        email: true,
-                      },
-                    },
-                  },
-                },
-              },
-            },
+            submissions: true,
           },
         },
       },
@@ -89,8 +109,12 @@ export class SubmissionService {
         include: {
           student: {
             select: {
-              id: true,
-              email: true,
+              student: {
+                select: {
+                  id: true,
+                  email: true,
+                },
+              },
             },
           },
         },
@@ -102,8 +126,12 @@ export class SubmissionService {
         include: {
           student: {
             select: {
-              id: true,
-              email: true,
+              student: {
+                select: {
+                  id: true,
+                  email: true,
+                },
+              },
             },
           },
         },
